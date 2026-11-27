@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Interactive CV / portfolio of João Paulo da Silva — Senior Full-Stack Engineer",
+  "description": "Interactive CV / portfolio of João Paulo da Silva — Full Stack Engineer | Software Engineer | AI Engineer",
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/fetch-contributions.mjs",

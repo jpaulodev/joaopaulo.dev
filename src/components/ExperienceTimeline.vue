@@ -66,8 +66,9 @@ onBeforeUnmount(() => ctx?.revert())
         <p class="eyebrow">Experience</p>
         <h2 class="section-title">Where I have shipped</h2>
         <p class="lead exp-lead">
-          Six companies, fully remote with international teams since 2017. From Brazilian
-          platforms at national scale to US and European SaaS products.
+          Fully remote with international teams since 2017. From Brazilian platforms at
+          national scale to US and European SaaS products, and a production CRM built with
+          AI coding agents.
         </p>
       </div>
 
@@ -88,6 +89,8 @@ onBeforeUnmount(() => ctx?.revert())
                 <span class="tl-context">{{ role.context }}</span>
               </div>
             </header>
+
+            <p v-if="role.summary" class="tl-summary">{{ role.summary }}</p>
 
             <ul class="tl-bullets">
               <li v-for="(b, bi) in role.bullets" :key="bi">{{ b }}</li>
@@ -200,6 +203,12 @@ onBeforeUnmount(() => ctx?.revert())
 .tl-context {
   font-size: 0.78rem;
   color: var(--faint);
+}
+.tl-summary {
+  margin-bottom: 1rem;
+  color: var(--fg);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 .tl-bullets {
   list-style: none;

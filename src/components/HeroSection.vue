@@ -18,8 +18,9 @@ import { profile } from '../data/cv'
         </p>
 
         <h1 class="hero-title">
-          Senior Software
-          <span class="hero-title-accent">Engineer.</span>
+          Full Stack Engineer
+          <span class="hero-title-line">Software Engineer</span>
+          <span class="hero-title-accent">AI Engineer.</span>
         </h1>
 
         <p class="hero-lead">{{ profile.tagline }}</p>
@@ -51,7 +52,7 @@ import { profile } from '../data/cv'
           </li>
           <li>
             <span class="meta-k">STACK</span>
-            TypeScript · Node · Vue
+            Node · React · Vue
           </li>
         </ul>
       </div>
@@ -126,11 +127,14 @@ import { profile } from '../data/cv'
 }
 .hero-title {
   margin-top: 1rem;
-  font-size: clamp(2.6rem, 8.5vw, 6.2rem);
-  line-height: 0.94;
+  font-size: clamp(2.1rem, 6.6vw, 4.8rem);
+  line-height: 0.98;
   letter-spacing: -0.04em;
   font-weight: 600;
   animation: fade-up 0.8s var(--ease) 0.08s both;
+}
+.hero-title-line {
+  display: block;
 }
 .hero-title-accent {
   display: block;

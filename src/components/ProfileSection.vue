@@ -3,10 +3,10 @@ import { profile } from '../data/cv'
 import { vReveal } from '../composables/useReveal'
 
 const focus = [
-  { k: 'Backend', v: 'TypeScript · Node · NestJS' },
-  { k: 'Frontend', v: 'Vue.js · clean CSS' },
-  { k: 'Architecture', v: 'Microservices · Clean Arch · DI' },
-  { k: 'Reliability', v: '100% test coverage · CI/CD' },
+  { k: 'Backend', v: 'Node.js · TypeScript · NestJS' },
+  { k: 'Frontend', v: 'React · Vue.js' },
+  { k: 'Architecture', v: 'Event-driven · Multi-tenant · Microservices' },
+  { k: 'AI', v: 'Claude Code · Claude API · RAG' },
 ]
 </script>
 

@@ -17,8 +17,8 @@ const marquee = [...techLogos, ...techLogos]
         <p v-reveal class="eyebrow">Stack</p>
         <h2 v-reveal:80 class="section-title">Tools I reach for</h2>
         <p v-reveal:140 class="lead stack-lead">
-          A pragmatic toolbox built over six companies and dozens of production systems. Deep
-          where it counts, broad where it helps.
+          A pragmatic toolbox built over 15+ years and dozens of production systems. Deep where
+          it counts, broad where it helps.
         </p>
       </div>
 

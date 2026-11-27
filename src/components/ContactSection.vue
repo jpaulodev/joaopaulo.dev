@@ -18,8 +18,8 @@ const channels = [
         <span class="title-accent">reliable together.</span>
       </h2>
       <p v-reveal:140 class="lead contact-lead">
-        Open to senior full-stack and backend roles, fully remote. Reply time is usually within
-        a day.
+        Open to full stack, software and AI engineering roles, fully remote. Available now.
+        Reply time is usually within a day.
       </p>
 
       <a v-reveal:200 :href="`mailto:${profile.email}`" class="contact-cta">
