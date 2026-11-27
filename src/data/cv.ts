@@ -214,11 +214,11 @@ export const experience: Role[] = [
     ],
   },
   {
-    company: 'BairesDev',
+    company: 'Lulus.com',
     title: 'Software Engineer',
-    period: 'Apr 2021 - Nov 2026',
+    period: 'Apr 2021 - Oct 2026',
     start: '2021',
-    context: 'Remote, international clients',
+    context: 'Remote, contractor through BairesDev',
     summary:
       'Full-stack engineering for a high-traffic e-commerce platform.',
     bullets: [
