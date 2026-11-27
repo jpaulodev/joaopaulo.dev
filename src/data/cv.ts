@@ -3,7 +3,7 @@
 
 export const profile = {
   name: 'João Paulo da Silva',
-  role: 'Full Stack Engineer | Software Engineer | AI Engineer',
+  role: 'Software Engineer | AI Engineer',
   tagline:
     '15+ years building web applications, APIs and SaaS products with Node.js, TypeScript, React and Vue.js. This year I built a production CRM as a side project to learn Claude Code and AI.',
   summary:

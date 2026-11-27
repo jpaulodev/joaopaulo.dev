@@ -1,6 +1,6 @@
 # joaopaulo.dev
 
-Interactive CV / portfolio of **João Paulo da Silva** · Full Stack Engineer | Software Engineer | AI Engineer.
+Interactive CV / portfolio of **João Paulo da Silva** · Software Engineer | AI Engineer.
 
 Built with the same stack I work in daily: **Vue 3 + TypeScript + Vite**, with **GSAP**
 ScrollTrigger for scroll choreography and a hand-written canvas particle network in the hero.

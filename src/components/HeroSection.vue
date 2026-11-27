@@ -18,8 +18,7 @@ import { profile } from '../data/cv'
         </p>
 
         <h1 class="hero-title">
-          Full Stack Engineer
-          <span class="hero-title-line">Software Engineer</span>
+          Software Engineer
           <span class="hero-title-accent">AI Engineer.</span>
         </h1>
 
@@ -127,14 +126,11 @@ import { profile } from '../data/cv'
 }
 .hero-title {
   margin-top: 1rem;
-  font-size: clamp(2.1rem, 6.6vw, 4.8rem);
-  line-height: 0.98;
+  font-size: clamp(2.4rem, 7.6vw, 5.6rem);
+  line-height: 0.96;
   letter-spacing: -0.04em;
   font-weight: 600;
   animation: fade-up 0.8s var(--ease) 0.08s both;
-}
-.hero-title-line {
-  display: block;
 }
 .hero-title-accent {
   display: block;
