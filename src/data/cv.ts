@@ -232,14 +232,17 @@ export const experience: Role[] = [
     start: '2020',
     context: 'Remote',
     bullets: [
-      'Developed features and fixed bugs in the core product with Node.js and MongoDB, supporting real-time data updates.',
-      'Built a Google Slides-like reporting application with real-time data visualization and sharing.',
+      'Built a Google Slides-like reporting application where users assemble presentations and reports from customizable widgets, with real-time data visualization and sharing.',
+      'Developed features and fixed bugs across the core product in Node.js, backed by MongoDB for dynamic, real-time data.',
+      'Supported the gradual modernization of a legacy AngularJS 1.5 and jQuery codebase toward Vue.js while shipping new features.',
+      'Collaborated asynchronously with a fully remote, globally distributed team across time zones.',
     ],
     stack: [
       'Node.js',
       'MongoDB',
       'Vue.js',
       'AngularJS',
+      'jQuery',
     ],
   },
   {
@@ -249,9 +252,10 @@ export const experience: Role[] = [
     start: '2020',
     context: 'Remote, later acquired by Niantic',
     bullets: [
-      'Built a Node.js SDK that captured outbound HTTP requests from customer applications and streamed them to internal services for latency and reliability analysis, with 100% test coverage.',
-      'Developed backend services with the Serverless Framework and PostgreSQL; automated build and deployment with GitHub Actions.',
+      'Built a Node.js SDK that captured outbound HTTP requests from customer applications and streamed them to internal services, powering observability dashboards for third-party API latency and reliability, with 100% test coverage.',
       'Built a Docker-based test-driver framework running test suites across Node.js, Python and C# SDKs.',
+      'Developed backend services with the Serverless Framework and PostgreSQL.',
+      'Designed and automated build and deployment pipelines with GitHub Actions.',
     ],
     stack: [
       'Node.js',
@@ -274,8 +278,10 @@ export const experience: Role[] = [
     bullets: [
       'Developed and maintained scalable Node.js backend services on PostgreSQL, MongoDB, Elasticsearch and Redis, each chosen for a different workload pattern.',
       'Built REST APIs with Koa.js, documented with Swagger, with clear contracts for frontend and partner consumers.',
-      'Designed and maintained AWS infrastructure (EC2, S3, Nginx), built CI/CD pipelines with Codeship and implemented APM to improve backend request performance.',
-      'Performed code reviews and raised engineering standards across the team; built frontend applications in React and AngularJS.',
+      'Designed and maintained AWS infrastructure (EC2, S3, Nginx) and built CI/CD pipelines with Codeship.',
+      'Implemented APM-based observability to track and improve backend request performance.',
+      'Built frontend applications in React and AngularJS, styled with Sass and Bootstrap.',
+      'Raised engineering standards through code reviews and testing with Jest, Mocha, Chai and Sinon.',
     ],
     stack: [
       'Node.js',
@@ -289,6 +295,10 @@ export const experience: Role[] = [
       'Mocha',
       'React',
       'AngularJS',
+      'Chai',
+      'Sinon',
+      'Sass',
+      'Codeship',
     ],
   },
   {
@@ -299,8 +309,10 @@ export const experience: Role[] = [
     context: 'São José do Rio Preto, Brazil, with the US team',
     bullets: [
       'Designed and built data2cloud, a Node.js service that offloaded millions of requests from the core application server.',
-      'Built backend services in Node.js and Go and RESTful APIs with Express and Restify, documented with Swagger; maintained AWS Lambda functions for event-driven workloads.',
-      'Built frontend and mobile applications with AngularJS and Ionic; unit and integration tests with Mocha, Jasmine, Karma and Protractor.',
+      'Built backend services in Node.js and Go for business-critical systems, with RESTful APIs in Express and Restify documented with Swagger.',
+      'Maintained AWS Lambda functions for event-driven workloads.',
+      'Built frontend and mobile applications with AngularJS and Ionic.',
+      'Wrote unit and integration tests with Mocha, Jasmine, Karma and Protractor, and supported CI/CD on Jenkins.',
     ],
     stack: [
       'Node.js',
@@ -314,6 +326,7 @@ export const experience: Role[] = [
       'MySQL',
       'AngularJS',
       'Ionic',
+      'Protractor',
     ],
   },
   {
@@ -323,8 +336,10 @@ export const experience: Role[] = [
     start: '2011',
     context: 'Brazil',
     bullets: [
-      'Built and maintained high-traffic web platforms and APIs in PHP, Python and Node.js, with MySQL and MongoDB.',
-      'Led development of an Android app (Cordova) that reached over 4 million downloads at its peak.',
+      'Built and maintained large-scale, high-traffic web platforms (internet and intranet) with backend services and APIs in PHP and Python, integrating internal and third-party systems.',
+      'Built service integrations in Node.js alongside the PHP and Python stack.',
+      'Worked with MySQL and MongoDB across the platforms.',
+      'Led development of an Android app (Cordova) that reached over 4 million downloads at its peak, supporting large-scale usage and long-term maintenance.',
     ],
     stack: [
       'PHP',
