@@ -9,6 +9,7 @@ import ContributionsSection from './components/ContributionsSection.vue'
 import LanguagesEducation from './components/LanguagesEducation.vue'
 import ContactSection from './components/ContactSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import CircuitCursor from './components/CircuitCursor.vue'
 </script>
 
 <template>
@@ -24,4 +25,5 @@ import SiteFooter from './components/SiteFooter.vue'
     <ContactSection />
   </main>
   <SiteFooter />
+  <CircuitCursor />
 </template>
