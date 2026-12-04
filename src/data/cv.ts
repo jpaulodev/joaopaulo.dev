@@ -31,102 +31,73 @@ export const quickFacts: QuickFact[] = [
   { value: '4', suffix: 'M+', label: 'App downloads led' },
 ]
 
-export interface StackGroup {
+// The stack, drawn as a circuit board: one core chip, eight buses, each bus
+// powering the tools that grew out of it. `side` places the bus left or right
+// of the chip on wide screens; `proof` is the CV evidence shown on the chip.
+export interface CircuitHub {
+  id: string
   label: string
+  side: 'left' | 'right'
+  proof: string
   items: string[]
 }
 
-export const stackGroups: StackGroup[] = [
+export const circuitHubs: CircuitHub[] = [
   {
-    label: 'Languages',
-    items: [
-      'TypeScript',
-      'JavaScript',
-      'PHP',
-      'Go',
-      'Python',
-      'SQL',
-    ],
+    id: 'js',
+    label: 'JavaScript',
+    side: 'left',
+    proof: '15+ years of JavaScript in production, from AngularJS at Kenoby to NestJS and Vue.js at Lulus.com.',
+    items: ['TypeScript', 'Node.js', 'React', 'Vue.js', 'Next.js', 'NestJS', 'Express', 'Koa', 'AngularJS', 'Vite'],
   },
   {
-    label: 'Frontend',
-    items: [
-      'React',
-      'Vue.js',
-      'Next.js',
-      'AngularJS',
-      'Vite',
-      'HTML',
-      'CSS',
-      'Sass',
-    ],
+    id: 'arch',
+    label: 'Architecture',
+    side: 'left',
+    proof: '1.5M+ business events with idempotent handlers, dead-letter queues and HMAC-signed webhooks.',
+    items: ['REST APIs', 'Microservices', 'Event-Driven', 'Multi-tenant', 'Webhooks', 'OAuth 2.0', 'OpenAPI', 'RBAC'],
   },
   {
-    label: 'Backend',
-    items: [
-      'Node.js',
-      'NestJS',
-      'Express',
-      'Koa',
-      'REST APIs',
-      'Microservices',
-      'Event-Driven Architecture',
-      'Multi-tenant Systems',
-    ],
-  },
-  {
+    id: 'data',
     label: 'Data & Queues',
-    items: [
-      'PostgreSQL',
-      'TypeORM',
-      'pgvector',
-      'MySQL',
-      'MongoDB',
-      'Redis',
-      'Elasticsearch',
-      'BullMQ',
-    ],
+    side: 'left',
+    proof: 'Deal search from 30-60s to 24ms. PostgreSQL, Redis and BullMQ at the core of Atriva.',
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Elasticsearch', 'BullMQ', 'TypeORM', 'SQL'],
   },
   {
-    label: 'Integrations',
-    items: [
-      'Webhooks',
-      'OAuth 2.0',
-      'OpenAPI / Swagger',
-      'Stripe',
-      'Braintree',
-      'Klaviyo',
-      'Yotpo',
-      'WhatsApp Cloud API',
-    ],
+    id: 'poly',
+    label: 'Polyglot',
+    side: 'left',
+    proof: 'PHP, Python and Go in production since 2011, next to the JavaScript stack.',
+    items: ['PHP', 'Go', 'Python', 'HTML', 'CSS', 'Sass'],
   },
   {
+    id: 'ai',
+    label: 'AI',
+    side: 'right',
+    proof: 'SDR agent with Claude + RAG on pgvector (19k interactions). 3,869 commits shipped through a multi-agent Claude Code pipeline.',
+    items: ['Claude Code', 'Claude API', 'RAG', 'MCP', 'pgvector', 'AI Agents', 'GitHub Copilot', 'CLAUDE.md'],
+  },
+  {
+    id: 'cloud',
     label: 'Cloud & DevOps',
-    items: [
-      'AWS',
-      'Cloudflare',
-      'Hetzner',
-      'Terraform',
-      'Docker',
-      'Nginx',
-      'GitHub Actions',
-      'CI/CD',
-      'Sentry',
-      'Grafana',
-    ],
+    side: 'right',
+    proof: 'Zero-downtime migration from AWS to Hetzner + Cloudflare with Terraform; tail latency from 28s to 1.9s.',
+    items: ['AWS', 'Cloudflare', 'Hetzner', 'Terraform', 'Docker', 'Nginx', 'GitHub Actions', 'CI/CD'],
   },
   {
-    label: 'AI & Testing',
-    items: [
-      'Claude Code',
-      'Claude API',
-      'GitHub Copilot',
-      'RAG',
-      'MCP',
-      'Jest',
-      'Mocha',
-      'Playwright',
-    ],
+    id: 'int',
+    label: 'Integrations',
+    side: 'right',
+    proof: 'Braintree failover gateway shipped end to end; 579k WhatsApp messages through the Meta Cloud API.',
+    items: ['Stripe', 'Braintree', 'WhatsApp API', 'Klaviyo', 'Yotpo', 'Swagger'],
+  },
+  {
+    id: 'qa',
+    label: 'Quality',
+    side: 'right',
+    proof: '100% unit-test coverage as a team standard, Playwright end to end, Sentry and Grafana in production.',
+    items: ['Jest', 'Mocha', 'Playwright', 'Sentry', 'Grafana', 'Unit Testing'],
   },
 ]
 

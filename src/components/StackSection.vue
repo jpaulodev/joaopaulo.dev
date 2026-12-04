@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { stackGroups, techLogos } from '../data/cv'
+import { techLogos } from '../data/cv'
+import SkillCircuit from './SkillCircuit.vue'
 import { vReveal } from '../composables/useReveal'
 
 // Simple Icons CDN renders any brand mark in our accent-neutral foreground.
@@ -17,23 +18,13 @@ const marquee = [...techLogos, ...techLogos]
         <p v-reveal class="eyebrow">Stack</p>
         <h2 v-reveal:80 class="section-title">Tools I reach for</h2>
         <p v-reveal:140 class="lead stack-lead">
-          A pragmatic toolbox built over 15+ years and dozens of production systems. Deep where
-          it counts, broad where it helps.
+          A pragmatic toolbox built over 15+ years and dozens of production systems, wired the
+          way it grew: every bus starts at the core and powers the tools that came out of it.
         </p>
       </div>
 
-      <div class="stack-groups">
-        <div
-          v-for="(g, i) in stackGroups"
-          :key="g.label"
-          v-reveal="i * 70"
-          class="stack-group"
-        >
-          <h3 class="group-label mono">{{ g.label }}</h3>
-          <ul class="chips">
-            <li v-for="item in g.items" :key="item" class="chip">{{ item }}</li>
-          </ul>
-        </div>
+      <div v-reveal:200 class="stack-board">
+        <SkillCircuit />
       </div>
     </div>
 
@@ -55,50 +46,8 @@ const marquee = [...techLogos, ...techLogos]
 .stack-lead {
   margin-top: 1.2rem;
 }
-.stack-groups {
-  margin-top: clamp(2.6rem, 5vw, 4rem);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-.stack-group {
-  background: var(--bg);
-  padding: clamp(1.4rem, 3vw, 2.1rem);
-  transition: background 0.3s var(--ease);
-}
-.stack-group:hover {
-  background: var(--elev);
-}
-.group-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.1rem;
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  list-style: none;
-}
-.chip {
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  font-size: 0.86rem;
-  color: var(--muted);
-  transition: color 0.2s, border-color 0.2s, transform 0.2s var(--ease), background 0.2s;
-}
-.chip:hover {
-  color: var(--fg);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  transform: translateY(-2px);
+.stack-board {
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
 
 .marquee {
@@ -150,12 +99,6 @@ const marquee = [...techLogos, ...techLogos]
     width: 100%;
     justify-content: center;
     gap: 1.8rem;
-  }
-}
-
-@media (max-width: 700px) {
-  .stack-groups {
-    grid-template-columns: 1fr;
   }
 }
 </style>
