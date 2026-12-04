@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Interactive CV / portfolio of João Paulo da Silva — Software Engineer | AI Engineer",
+  "description": "Interactive CV / portfolio of Jo\u00e3o Paulo da Silva \u2014 Software Engineer | AI Engineer",
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/fetch-contributions.mjs",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "refresh-stats": "node scripts/fetch-contributions.mjs && node scripts/refresh-stats.mjs"
   },
   "dependencies": {
     "vue": "^3.5.13"

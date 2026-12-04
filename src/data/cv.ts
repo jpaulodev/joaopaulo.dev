@@ -1,5 +1,15 @@
+import stats from './stats.json'
+
 // Single source of truth for the CV content.
 // Mirrors the printed résumé so the site and the PDF never drift apart.
+
+// Live delivery numbers, refreshed weekly by `npm run refresh-stats`.
+const fmt = (n: number) => n.toLocaleString('en-US')
+const atriva = {
+  commits: fmt(stats.atriva.commits),
+  prs: fmt(stats.atriva.prs),
+  months: stats.atriva.months,
+}
 
 export const profile = {
   name: 'João Paulo da Silva',
@@ -75,7 +85,7 @@ export const circuitHubs: CircuitHub[] = [
     id: 'ai',
     label: 'AI',
     side: 'right',
-    proof: 'SDR agent with Claude + RAG on pgvector (19k interactions). 3,869 commits shipped through a multi-agent Claude Code pipeline.',
+    proof: `SDR agent with Claude + RAG on pgvector (19k interactions). ${atriva.commits} commits shipped through a multi-agent Claude Code pipeline.`,
     items: ['Claude Code', 'Claude API', 'RAG', 'MCP', 'pgvector', 'AI Agents', 'GitHub Copilot', 'CLAUDE.md'],
   },
   {
@@ -161,7 +171,7 @@ export const experience: Role[] = [
       'AI: SDR agent (Claude + RAG on pgvector) with 19k interactions, deterministic human handoff, lead scoring, audio transcription and per-tenant token metering.',
       'Performance: median API latency from 1.03s to 0.43s and tail latency from 28s to 1.9s by diagnosing HTTP/2 head-of-line blocking at the CDN edge; deal search from 30-60s to 24ms by removing a nested loop.',
       'Infrastructure: zero-downtime migration from AWS (ECS, RDS, CloudFront) to Hetzner + Cloudflare with Terraform; GitHub Actions deploys with rollback by image tag; Sentry and Grafana.',
-      'Delivery: 3,869 commits and 736 PRs in 9 months, directing a multi-agent Claude Code pipeline (planner, backend, frontend, review, QA) with two-stage review.',
+      `Delivery: ${atriva.commits} commits and ${atriva.prs} PRs in ${atriva.months} months, directing a multi-agent Claude Code pipeline (planner, backend, frontend, review, QA) with two-stage review.`,
     ],
     stack: [
       'TypeScript',
