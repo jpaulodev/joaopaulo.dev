@@ -146,7 +146,7 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    company: 'Atriva (freelance)',
+    company: 'Atriva',
     title: 'AI Engineer',
     period: 'Feb 2026 - Present',
     start: '2026',

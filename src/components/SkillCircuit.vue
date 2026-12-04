@@ -54,7 +54,7 @@ function usedAt(skill: string): string[] {
             r.stack.some((s) => names.includes(s)) ||
             [r.summary ?? '', ...r.bullets].some((b) => names.some((n) => b.includes(n))),
         )
-        .map((r) => r.company.replace(' (freelance)', '')),
+        .map((r) => r.company),
     ),
   ]
 }
