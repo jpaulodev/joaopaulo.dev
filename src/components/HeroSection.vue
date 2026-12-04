@@ -133,10 +133,12 @@ import { profile } from '../data/cv'
   animation: fade-up 0.8s var(--ease) 0.08s both;
 }
 .hero-title-accent {
+  /* Outline drawn as a ring of hairline shadows around bg-colored text.
+     Geist is a variable font whose glyphs keep overlapping contours, and
+     text-stroke traces those as stray lines inside the letters. */
   display: block;
-  color: transparent;
-  -webkit-text-stroke: 1.4px var(--fg);
-  text-stroke: 1.4px var(--fg);
+  color: var(--bg);
+  text-shadow: 1.30px 0.00px 0 var(--fg), 1.20px 0.50px 0 var(--fg), 0.92px 0.92px 0 var(--fg), 0.50px 1.20px 0 var(--fg), 0.00px 1.30px 0 var(--fg), -0.50px 1.20px 0 var(--fg), -0.92px 0.92px 0 var(--fg), -1.20px 0.50px 0 var(--fg), -1.30px 0.00px 0 var(--fg), -1.20px -0.50px 0 var(--fg), -0.92px -0.92px 0 var(--fg), -0.50px -1.20px 0 var(--fg), -0.00px -1.30px 0 var(--fg), 0.50px -1.20px 0 var(--fg), 0.92px -0.92px 0 var(--fg), 1.20px -0.50px 0 var(--fg);
 }
 .hero-lead {
   margin-top: 1.8rem;

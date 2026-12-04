@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LinkedIn banner · joaopaulo.dev</title>
+<style>
+  /* LinkedIn profile banner: 1584 × 396. Same tokens as the site (dark theme). */
+  @font-face {
+    font-family: 'Geist';
+    src: url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  :root {
+    --bg: #0a0a0b;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --faint: #71717a;
+    --accent: #34e0a1;
+    --line: rgba(244, 244, 245, 0.09);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1584px; height: 396px; background: var(--bg); overflow: hidden; }
+  body { position: relative; font-family: 'Geist', system-ui, sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(244,244,245,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,244,245,.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .bloom {
+    position: absolute; width: 760px; height: 760px; left: 940px; top: -182px;
+    background: radial-gradient(circle, rgba(52,224,161,.17), transparent 62%);
+    filter: blur(10px);
+  }
+  canvas {
+    position: absolute; inset: 0;
+    /* board fades out under the copy and the profile-photo corner */
+    -webkit-mask-image: radial-gradient(ellipse 58% 120% at 82% 50%, #000 42%, transparent 92%);
+  }
+
+  .copy {
+    position: absolute; left: 520px; top: 50%; transform: translateY(-50%);
+    width: 700px;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(52,224,161,.14), 0 0 12px var(--accent); }
+  .sep { color: var(--faint); }
+  h1 {
+    margin-top: 18px; font-size: 62px; line-height: .98; letter-spacing: -.04em; font-weight: 600;
+  }
+  /* outline via a ring of hairline shadows: Geist is a variable font with overlapping
+     contours, which text-stroke would draw as stray inner lines */
+  h1 .outline { display: block; color: var(--bg); text-shadow: 1.30px 0.00px 0 var(--fg), 1.20px 0.50px 0 var(--fg), 0.92px 0.92px 0 var(--fg), 0.50px 1.20px 0 var(--fg), 0.00px 1.30px 0 var(--fg), -0.50px 1.20px 0 var(--fg), -0.92px 0.92px 0 var(--fg), -1.20px 0.50px 0 var(--fg), -1.30px 0.00px 0 var(--fg), -1.20px -0.50px 0 var(--fg), -0.92px -0.92px 0 var(--fg), -0.50px -1.20px 0 var(--fg), -0.00px -1.30px 0 var(--fg), 0.50px -1.20px 0 var(--fg), 0.92px -0.92px 0 var(--fg), 1.20px -0.50px 0 var(--fg); }
+  .stack {
+    margin-top: 22px; display: flex; flex-wrap: nowrap; gap: 8px;
+  }
+  .stack span {
+    padding: 5px 11px; border: 1px solid var(--line); border-radius: 7px;
+    font-family: 'Geist Mono', monospace; font-size: 12.5px; color: var(--muted);
+    background: rgba(10,10,11,.6);
+  }
+  .stack span.ai { border-color: rgba(52,224,161,.45); color: var(--fg); }
+
+  .url {
+    position: absolute; right: 44px; bottom: 30px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Geist Mono', monospace; font-size: 15px; color: var(--fg);
+    padding: 9px 14px; border: 1px solid rgba(52,224,161,.35); border-radius: 10px;
+    background: rgba(10,10,11,.75);
+  }
+  .url b { color: var(--accent); font-weight: 500; }
+  .meta {
+    position: absolute; right: 44px; top: 30px;
+    font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .14em; color: var(--faint);
+    text-transform: uppercase;
+    padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: rgba(10,10,11,.8);
+  }
+  .meta i { font-style: normal; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="bloom"></div>
+  <canvas id="board" width="1584" height="396"></canvas>
+
+  <div class="copy">
+    <p class="eyebrow"><span class="dot"></span>Open to remote <span class="sep">·</span> 15+ years</p>
+    <h1>Software Engineer<span class="outline">AI Engineer.</span></h1>
+    <div class="stack">
+      <span>Node.js</span><span>TypeScript</span><span>React</span><span>Vue.js</span><span>PostgreSQL</span>
+      <span class="ai">Claude Code</span><span class="ai">RAG</span>
+    </div>
+  </div>
+
+  <p class="meta">BR <i>UTC-3</i> &nbsp;·&nbsp; full stack <i>+ AI</i></p>
+  <p class="url"><b>→</b> joaopaulo.dev</p>
+
+<script type="module">
+window.onerror = (m, src, l) => { document.body.dataset.err = m + ' @' + l }
+/* Same generator as the site's hero, with a seeded PRNG so the banner is reproducible. */
+const SEED = 2026
+let s = SEED
+const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296)
+
+const cv = document.getElementById('board')
+const dpr = window.devicePixelRatio || 1
+const W = 1584, H = 396
+cv.width = W * dpr; cv.height = H * dpr
+cv.style.width = W + 'px'; cv.style.height = H + 'px'
+const ctx = cv.getContext('2d')
+ctx.scale(dpr, dpr)
+
+const ACC = '52, 224, 161'
+const G = 22
+const DIRS = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]]
+const cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1
+const occ = new Set()
+const key = (x, y) => x + ',' + y
+const free = (x, y) => x >= -1 && y >= -1 && x <= cols && y <= rows && !occ.has(key(x, y))
+const traces = []
+
+function walk(start, dir, maxLen, chip, lead) {
+  let [x, y] = start
+  if (!free(x, y)) return
+  let d = dir
+  const cells = [[x, y]]
+  occ.add(key(x, y))
+  for (let step = 0; step < maxLen; step++) {
+    if (step > (chip ? 2 : 1) && rnd() < 0.2) d = (d + (rnd() < 0.5 ? 1 : 7)) % 8
+    let moved = false
+    for (const td of [d, (d + 1) % 8, (d + 7) % 8]) {
+      const [dx, dy] = DIRS[td]
+      const nx = x + dx, ny = y + dy
+      if (!free(nx, ny) || (dx && dy && occ.has(key(x + dx, y)) && occ.has(key(x, y + dy)))) continue
+      d = td; x = nx; y = ny; occ.add(key(x, y)); cells.push([x, y]); moved = true; break
+    }
+    if (!moved) break
+  }
+  if (cells.length < (chip ? 3 : 4)) return
+  const pts = lead ? [lead] : []
+  cells.forEach((c, i) => {
+    if (i === 0 || i === cells.length - 1) return pts.push([c[0] * G, c[1] * G])
+    const a = cells[i - 1], b = cells[i + 1]
+    if (c[0] - a[0] !== b[0] - c[0] || c[1] - a[1] !== b[1] - c[1]) pts.push([c[0] * G, c[1] * G])
+  })
+  const cum = [0]
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]))
+  traces.push({ pts, cum, len: cum[cum.length - 1], chip })
+}
+
+// chip
+const n = 8
+const cx = Math.round(1300 / G), cy = Math.round(H / 2 / G)
+const x0 = cx - n / 2, y0 = cy - n / 2
+for (let i = x0; i < x0 + n; i++) for (let j = y0; j < y0 + n; j++) occ.add(key(i, j))
+const left = (x0 - 0.5) * G, top = (y0 - 0.5) * G, S = n * G
+const pins = []
+for (let i = 0; i < n; i++) {
+  pins.push({ c: [x0 + i, y0 - 1], d: 6, lead: [(x0 + i) * G, top] })
+  pins.push({ c: [x0 + n, y0 + i], d: 0, lead: [left + S, (y0 + i) * G] })
+  pins.push({ c: [x0 + n - 1 - i, y0 + n], d: 2, lead: [(x0 + n - 1 - i) * G, top + S] })
+  pins.push({ c: [x0 - 1, y0 + n - 1 - i], d: 4, lead: [left, (y0 + n - 1 - i) * G] })
+}
+for (const p of pins) walk(p.c, p.d, 14 + Math.floor(rnd() * 40), true, p.lead)
+const seeds = Math.floor((cols * rows) / 34)
+for (let k = 0; k < seeds; k++) walk([Math.floor(rnd() * cols), Math.floor(rnd() * rows)], Math.floor(rnd() * 8), 3 + Math.floor(rnd() * 12), false)
+
+function path(t) { ctx.beginPath(); ctx.moveTo(t.pts[0][0], t.pts[0][1]); for (let i = 1; i < t.pts.length; i++) ctx.lineTo(t.pts[i][0], t.pts[i][1]) }
+function pointAt(t, d) {
+  if (d <= 0) return t.pts[0]
+  if (d >= t.len) return t.pts[t.pts.length - 1]
+  let i = 1; while (t.cum[i] < d) i++
+  const a = t.pts[i - 1], b = t.pts[i], f = (d - t.cum[i - 1]) / (t.cum[i] - t.cum[i - 1])
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]
+}
+
+function draw() {
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+  // board
+  for (const t of traces) {
+    ctx.strokeStyle = `rgba(${ACC}, ${t.chip ? 0.24 : 0.1})`
+    ctx.lineWidth = t.chip ? 1.4 : 1.1
+    path(t); ctx.stroke()
+    const [ex, ey] = t.pts[t.pts.length - 1]
+    ctx.beginPath(); ctx.arc(ex, ey, t.chip ? 2.6 : 2, 0, Math.PI * 2)
+    ctx.fillStyle = '#0a0a0b'; ctx.fill(); ctx.stroke()
+  }
+  // a few lit traces and frozen pulses
+  const chipT = traces.filter(t => t.chip && t.len > 120)
+  // keep the light show off the copy block
+  const clear = (x, y) => x > 1160 && !(x > 1200 && y < 60)
+  for (let k = 0, tries = 0; k < 18 && chipT.length && tries < 400; tries++) {
+    const t = chipT[Math.floor(rnd() * chipT.length)]
+    const probe = pointAt(t, t.len * 0.6)
+    if (!clear(probe[0], probe[1])) continue
+    k++
+    if (k < 6) {
+      ctx.strokeStyle = `rgba(${ACC}, 0.5)`; ctx.lineWidth = 1.5; path(t); ctx.stroke()
+    }
+    const d = t.len * (0.25 + rnd() * 0.7)
+    const head = pointAt(t, d), tailEnd = pointAt(t, d - 70)
+    if (!clear(head[0], head[1]) || !clear(tailEnd[0], tailEnd[1])) continue
+    const TAIL = 70, STEPS = 10
+    for (let i = 0; i < STEPS; i++) {
+      const a = pointAt(t, d - i * TAIL / STEPS), b = pointAt(t, d - (i + 1) * TAIL / STEPS)
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1])
+      ctx.strokeStyle = `rgba(${ACC}, ${(1 - i / STEPS) * 0.95})`; ctx.lineWidth = 2.3 - i * 0.14; ctx.stroke()
+    }
+    const [hx, hy] = pointAt(t, d)
+    const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 11)
+    g.addColorStop(0, `rgba(${ACC}, .95)`); g.addColorStop(1, `rgba(${ACC}, 0)`)
+    ctx.fillStyle = g; ctx.fillRect(hx - 11, hy - 11, 22, 22)
+  }
+  // via flashes
+  for (let k = 0, tries = 0; k < 5 && tries < 200; tries++) {
+    const t = chipT[Math.floor(rnd() * chipT.length)]
+    const [ex, ey] = t.pts[t.pts.length - 1]
+    if (!clear(ex, ey) || ex > W - 20 || ey > H - 20 || ey < 20) continue
+    k++
+    for (const [r, a] of [[6, .7], [11, .35]]) {
+      ctx.beginPath(); ctx.arc(ex, ey, r, 0, Math.PI * 2)
+      ctx.strokeStyle = `rgba(${ACC}, ${a})`; ctx.lineWidth = 1.2; ctx.stroke()
+    }
+  }
+
+  // chip
+  const halo = ctx.createRadialGradient(left + S/2, top + S/2, S * .2, left + S/2, top + S/2, S * 1.5)
+  halo.addColorStop(0, `rgba(${ACC}, .3)`); halo.addColorStop(1, `rgba(${ACC}, 0)`)
+  ctx.fillStyle = halo; ctx.fillRect(left - S, top - S, S * 3, S * 3)
+  ctx.beginPath(); ctx.roundRect(left, top, S, S, 16)
+  ctx.fillStyle = '#121215'; ctx.fill()
+  ctx.strokeStyle = `rgba(${ACC}, .7)`; ctx.lineWidth = 1.4; ctx.stroke()
+  const p = 14
+  ctx.beginPath(); ctx.roundRect(left + p, top + p, S - p * 2, S - p * 2, 9)
+  ctx.fillStyle = '#0a0a0b'; ctx.fill()
+  ctx.strokeStyle = 'rgba(244,244,245,.16)'; ctx.lineWidth = 1; ctx.stroke()
+  // die grid
+  ctx.save(); ctx.beginPath(); ctx.roundRect(left + p, top + p, S - p * 2, S - p * 2, 9); ctx.clip()
+  ctx.strokeStyle = 'rgba(244,244,245,.035)'
+  for (let gx = left + p; gx < left + S - p; gx += 12) { ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, top + S); ctx.stroke() }
+  for (let gy = top + p; gy < top + S - p; gy += 12) { ctx.beginPath(); ctx.moveTo(left, gy); ctx.lineTo(left + S, gy); ctx.stroke() }
+  ctx.restore()
+  ctx.beginPath(); ctx.arc(left + 8, top + 8, 2.6, 0, Math.PI * 2); ctx.strokeStyle = '#71717a'; ctx.stroke()
+  ctx.fillStyle = '#34e0a1'; ctx.font = '500 10px "Geist Mono"'; ctx.textAlign = 'left'
+  ctx.fillText('JP-26', left + p + 11, top + p + 20)
+  ctx.fillStyle = '#71717a'; ctx.textAlign = 'right'
+  ctx.fillText('rev.2026', left + S - p - 11, top + p + 20)
+  ctx.fillStyle = '#f4f4f5'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+  ctx.font = `600 ${Math.round(S * .3)}px Geist`
+  ctx.fillText('AI', left + S / 2, top + S / 2 - 2)
+  ctx.fillStyle = '#71717a'; ctx.font = '500 10.5px "Geist Mono"'; ctx.textBaseline = 'alphabetic'
+  ctx.fillText('claude · rag · mcp', left + S / 2, top + S - p - 16)
+}
+
+Promise.all([document.fonts.load('600 40px Geist'), document.fonts.load('500 10px "Geist Mono"')])
+  .catch(() => {})
+  .then(() => { try { draw(); document.body.dataset.ready = String(traces.length) } catch (e) { document.body.dataset.err = String(e) } })
+</script>
+</body>
+</html>
