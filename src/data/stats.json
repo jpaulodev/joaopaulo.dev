@@ -4,5 +4,18 @@
     "prs": 769,
     "months": 10
   },
-  "updated": "2026-12-04"
+  "updated": "2026-12-04",
+  "atrivaDb": {
+    "tenants": 44,
+    "users": 106,
+    "contacts": 32523,
+    "deals": 25508,
+    "wonBrl": 7303989.57,
+    "messages": 727384,
+    "messagesPerMonth": 165541,
+    "conversations": 27169,
+    "events": 1931845,
+    "sdrInteractions": 27624,
+    "updated": "2026-12-05"
+  }
 }

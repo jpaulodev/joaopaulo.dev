@@ -11,6 +11,26 @@ const atriva = {
   months: stats.atriva.months,
 }
 
+// Production aggregates from the Atriva database (counts only, no customer data).
+// Rounded down so the CV never overstates a number.
+const short = (n: number) =>
+  n >= 1e6 ? `${Math.floor(n / 1e5) / 10}M` : n >= 1e3 ? `${Math.floor(n / 1e3)}k` : `${n}`
+const BRL_PER_USD = 5.4
+const db = stats.atrivaDb
+const prod = {
+  tenants: db.tenants,
+  users: db.users,
+  contacts: short(db.contacts),
+  deals: short(db.deals),
+  wonBrl: short(db.wonBrl),
+  wonUsd: short(db.wonBrl / BRL_PER_USD),
+  messages: short(db.messages),
+  perMonth: short(db.messagesPerMonth),
+  conversations: short(db.conversations),
+  events: short(db.events),
+  sdr: short(db.sdrInteractions),
+}
+
 export const profile = {
   name: 'João Paulo da Silva',
   role: 'Software Engineer | AI Engineer',
@@ -64,7 +84,7 @@ export const circuitHubs: CircuitHub[] = [
     id: 'arch',
     label: 'Architecture',
     side: 'left',
-    proof: '1.5M+ business events with idempotent handlers, dead-letter queues and HMAC-signed webhooks.',
+    proof: `${prod.events}+ business events with idempotent handlers, dead-letter queues and HMAC-signed webhooks.`,
     items: ['REST APIs', 'Microservices', 'Event-Driven', 'Multi-tenant', 'Webhooks', 'OAuth 2.0', 'OpenAPI', 'RBAC'],
   },
   {
@@ -85,7 +105,7 @@ export const circuitHubs: CircuitHub[] = [
     id: 'ai',
     label: 'AI',
     side: 'right',
-    proof: `SDR agent with Claude + RAG on pgvector (19k interactions). ${atriva.commits} commits shipped through a multi-agent Claude Code pipeline.`,
+    proof: `SDR agent with Claude + RAG on pgvector (${prod.sdr} interactions). ${atriva.commits} commits shipped through a multi-agent Claude Code pipeline.`,
     items: ['Claude Code', 'Claude API', 'RAG', 'MCP', 'pgvector', 'AI Agents', 'GitHub Copilot', 'CLAUDE.md'],
   },
   {
@@ -99,7 +119,7 @@ export const circuitHubs: CircuitHub[] = [
     id: 'int',
     label: 'Integrations',
     side: 'right',
-    proof: 'Braintree failover gateway shipped end to end; 579k WhatsApp messages through the Meta Cloud API.',
+    proof: `Braintree failover gateway shipped end to end; ${prod.messages} WhatsApp messages through the Meta Cloud API.`,
     items: ['Stripe', 'Braintree', 'WhatsApp API', 'Klaviyo', 'Yotpo', 'Swagger'],
   },
   {
@@ -164,11 +184,11 @@ export const experience: Role[] = [
     summary:
       'Multi-tenant, WhatsApp-first CRM SaaS for Brazilian small businesses, in production since April 2026. Built with AI coding agents under my direction; architecture, specs, code review, infrastructure and production ownership are mine.',
     bullets: [
-      'Scale: 44 active tenants, 120 users, 29k contacts and 21k deals; clients closed R$5.4M (approx. US$1M) in deals tracked in the platform.',
+      `Scale: ${prod.tenants} active tenants, ${prod.users} users, ${prod.contacts} contacts and ${prod.deals} deals; clients closed R$${prod.wonBrl} (approx. US$${prod.wonUsd}) in deals tracked in the platform.`,
       'Product: full stack. NestJS / TypeScript API and React + Vite web app, with Playwright end-to-end tests.',
-      'Messaging: core on the Meta Cloud API with 579k WhatsApp messages (about 120k per month) across 22k conversations, with 24h-window handling, approved templates and rate-paced bulk campaigns.',
-      'Architecture: event-driven and multi-tenant. 1.5M+ business events with idempotent handlers, retries with exponential backoff and jitter, dead-letter queues, HMAC-signed webhooks and row-level tenant isolation with RBAC.',
-      'AI: SDR agent (Claude + RAG on pgvector) with 19k interactions, deterministic human handoff, lead scoring, audio transcription and per-tenant token metering.',
+      `Messaging: core on the Meta Cloud API with ${prod.messages} WhatsApp messages (about ${prod.perMonth} per month) across ${prod.conversations} conversations, with 24h-window handling, approved templates and rate-paced bulk campaigns.`,
+      `Architecture: event-driven and multi-tenant. ${prod.events}+ business events with idempotent handlers, retries with exponential backoff and jitter, dead-letter queues, HMAC-signed webhooks and row-level tenant isolation with RBAC.`,
+      `AI: SDR agent (Claude + RAG on pgvector) with ${prod.sdr} interactions, deterministic human handoff, lead scoring, audio transcription and per-tenant token metering.`,
       'Performance: median API latency from 1.03s to 0.43s and tail latency from 28s to 1.9s by diagnosing HTTP/2 head-of-line blocking at the CDN edge; deal search from 30-60s to 24ms by removing a nested loop.',
       'Infrastructure: zero-downtime migration from AWS (ECS, RDS, CloudFront) to Hetzner + Cloudflare with Terraform; GitHub Actions deploys with rollback by image tag; Sentry and Grafana.',
       `Delivery: ${atriva.commits} commits and ${atriva.prs} PRs in ${atriva.months} months, directing a multi-agent Claude Code pipeline (planner, backend, frontend, review, QA) with two-stage review.`,
